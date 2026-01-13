@@ -1,0 +1,139 @@
+:root{
+  --bg: #f6f7fb;
+  --bg2: #e9eefc;
+  --card: #ffffff;
+  --text: #101828;
+  --muted: #475467;
+  --border: rgba(16,24,40,.12);
+  --accent: #2563eb;
+  --shadow: 0 10px 30px rgba(16,24,40,.10);
+}
+
+:root[data-theme="dark"]{
+  --bg:#0b1220;
+  --bg2:#162043;
+  --card:#121a2b;
+  --text:#e9eefc;
+  --muted:#b6c2e2;
+  --border:rgba(255,255,255,.12);
+  --accent:#63b3ff;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, var(--bg2), var(--bg));
+  color:var(--text);
+}
+
+.container{
+  max-width: 920px;
+  margin: 32px auto;
+  padding: 0 16px 48px;
+}
+
+header h1{margin:0 0 6px; font-size: 28px;}
+.sub{margin:0 0 18px; color:var(--muted); line-height:1.35}
+
+.card{
+  background: color-mix(in oklab, var(--card), transparent 4%);
+  border:1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: var(--shadow);
+}
+
+.card h2{margin:0 0 14px; font-size: 18px}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+input, select{
+  border:1px solid var(--border);
+  background: color-mix(in oklab, var(--card), var(--text) 6%);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  outline:none;
+}
+
+input:focus, select:focus{
+  border-color: color-mix(in oklab, var(--accent), transparent 40%);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent), transparent 80%);
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top: 14px;
+}
+
+button{
+  border:1px solid color-mix(in oklab, var(--accent), transparent 65%);
+  background: color-mix(in oklab, var(--accent), transparent 82%);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  cursor:pointer;
+}
+
+button.ghost{
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--card), var(--text) 6%);
+}
+
+.msg{
+  margin: 10px 2px 0;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.results{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border:1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--card), var(--text) 4%);
+}
+.row span{color:var(--muted)}
+.row strong{font-size: 16px}
+
+.help{
+  margin-top: 12px;
+  color: var(--muted);
+}
+.help summary{cursor:pointer}
+.footer{color:var(--muted); font-size: 13px; margin-top: 10px}
+
+@media (max-width: 720px){
+  .grid{grid-template-columns: 1fr}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  * { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora Running</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Tema: evita "parpadeo" al cargar -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (systemDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- Barra superior: idioma + tema -->
+    <div style="display:flex; gap:10px; justify-content:flex-end; align-items:center; margin-bottom:12px;">
+      <select id="langSelect" class="ghost" aria-label="Idioma">
+        <option value="es">ES</option>
+        <option value="en">EN</option>
+        <option value="gl">GL</option>
+        <option value="eu">EU</option>
+        <option value="ca">CA</option>
+        <option value="fr">FR</option>
+        <option value="pt">PT</option>
+      </select>
+
+      <button id="themeToggle" type="button" class="ghost" aria-label="Cambiar tema"></button>
+    </div>
+
+    <header>
+      <h1 data-i18n="app.title">Calculadora de running</h1>
+      <p class="sub" data-i18n="app.subtitle">
+        Rellena 2 de 3: Distancia, Tiempo, Ritmo. La app calcula el tercero + velocidad y calorías.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2 data-i18n="section.inputs">Entradas</h2>
+
+      <div class="grid">
+        <label>
+          <span data-i18n="input.distance">Distancia (km)</span>
+          <input
+            id="distance"
+            type="number"
+            inputmode="decimal"
+            step="0.01"
+            min="0"
+            placeholder="Ej: 10"
+          />
+        </label>
+
+        <label>
+          <span data-i18n="input.time">Tiempo total (hh:mm:ss o mm:ss)</span>
+          <input
+            id="time"
+            type="text"
+            inputmode="text"
+            placeholder="Ej: 0:50:00"
+          />
+        </label>
+
+        <label>
+          <span data-i18n="input.pace">Ritmo (mm:ss por km)</span>
+          <input
+            id="pace"
+            type="text"
+            inputmode="text"
+            placeholder="Ej: 05:30"
+          />
+        </label>
+
+        <label>
+          <span data-i18n="input.weight">Peso (kg)</span>
+          <input
+            id="weight"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            min="0"
+            placeholder="Ej: 70"
+          />
+        </label>
+
+        <label>
+          <span data-i18n="input.sex">Sexo (opcional)</span>
+          <select id="sex">
+            <option value="" data-i18n="sex.none">—</option>
+            <option value="H" data-i18n="sex.h">H</option>
+            <option value="M" data-i18n="sex.m">M</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-i18n="input.calMode">Modo calorías</span>
+          <select id="calMode">
+            <option value="simple" data-i18n="cal.simple">Simple (kg × km)</option>
+            <option value="met" data-i18n="cal.met">MET (aprox. por velocidad)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="btnCalc" type="button" data-i18n="btn.calc">Calcular</button>
+        <button id="btnClear" type="button" class="ghost" data-i18n="btn.clear">Limpiar</button>
+      </div>
+
+      <p id="msg" class="msg" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="section.outputs">Resultados</h2>
+
+      <div class="results">
+        <div class="row">
+          <span data-i18n="out.distance">Distancia</span>
+          <strong id="outDistance">—</strong>
+        </div>
+        <div class="row">
+          <span data-i18n="out.time">Tiempo</span>
+          <strong id="outTime">—</strong>
+        </div>
+        <div class="row">
+          <span data-i18n="out.pace">Ritmo</span>
+          <strong id="outPace">—</strong>
+        </div>
+        <div class="row">
+          <span data-i18n="out.speed">Velocidad</span>
+          <strong id="outSpeed">—</strong>
+        </div>
+        <div class="row">
+          <span data-i18n="out.calories">Calorías</span>
+          <strong id="outCalories">—</strong>
+        </div>
+      </div>
+
+      <details class="help">
+        <summary data-i18n="notes.title">Notas de cálculo</summary>
+        <ul>
+          <li>Ritmo: <code>P = T / D</code> (en segundos por km)</li>
+          <li>Tiempo: <code>T = D × P</code></li>
+          <li>Distancia: <code>D = T / P</code></li>
+          <li>Velocidad: <code>V = 3600 / P</code> (km/h si P en seg/km)</li>
+          <li>Calorías (simple): <code>kcal ≈ kg × km</code></li>
+          <li>Calorías (MET): <code>kcal/min = MET × 3.5 × kg / 200</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span>Hecho por Quique Vázquez Peñamaría.</span>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
